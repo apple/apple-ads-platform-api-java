@@ -31,7 +31,7 @@ Gradle (`build.gradle`):
 implementation "com.apple.ads:apple-ads-platform:VERSION"
 ```
 
-This library requires Java 21 or newer.
+This library requires Java 17 or newer.
 
 ## Getting Started
 
