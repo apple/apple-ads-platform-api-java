@@ -26,7 +26,7 @@ import jakarta.validation.constraints.*;
 import jakarta.validation.Valid;
 
 /**
- * Individual filter condition for querying recommendations.  **Operator Support by Field Type:** - String fields: EQUALS, IN, STARTS_WITH, CONTAINS, LIKE - Numeric fields: EQUALS, IN, GREATER_THAN, LESS_THAN, BETWEEN - Date fields: EQUALS, GREATER_THAN, LESS_THAN - Enum fields: EQUALS, IN - List fields: CONTAINS_ANY, CONTAINS_ALL 
+ * Individual filter condition for querying recommendations.  **Operator Support by Field Type:** - String fields: EQUALS, IN, STARTS_WITH, LIKE - Numeric fields: EQUALS, IN, GREATER_THAN, LESS_THAN, BETWEEN - Date fields: EQUALS, GREATER_THAN, LESS_THAN - Enum fields: EQUALS, IN - List fields: CONTAINS_ANY, CONTAINS_ALL 
  */
 @JsonPropertyOrder({
   RecommendationFilterCondition.JSON_PROPERTY_FIELD,

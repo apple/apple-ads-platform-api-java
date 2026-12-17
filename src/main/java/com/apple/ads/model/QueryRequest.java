@@ -35,12 +35,17 @@ import jakarta.validation.Valid;
  * QueryRequest
  */
 @JsonPropertyOrder({
+  QueryRequest.JSON_PROPERTY_FIELDS,
   QueryRequest.JSON_PROPERTY_FILTERS,
   QueryRequest.JSON_PROPERTY_SORTING,
   QueryRequest.JSON_PROPERTY_PAGINATION
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class QueryRequest {
+  public static final String JSON_PROPERTY_FIELDS = "fields";
+  @jakarta.annotation.Nullable
+  private JsonNullable<List<String>> fields = JsonNullable.<List<String>>undefined();
+
   public static final String JSON_PROPERTY_FILTERS = "filters";
   @jakarta.annotation.Nullable
   private JsonNullable<List<@Valid QueryFilter>> filters = JsonNullable.<List<@Valid QueryFilter>>undefined();
@@ -54,6 +59,52 @@ public class QueryRequest {
   private QueryPagination pagination;
 
   public QueryRequest() {
+  }
+
+  public QueryRequest fields(@jakarta.annotation.Nullable List<String> fields) {
+    this.fields = JsonNullable.<List<String>>of(fields);
+    
+    return this;
+  }
+
+  public QueryRequest addFieldsItem(String fieldsItem) {
+    if (this.fields == null || !this.fields.isPresent()) {
+      this.fields = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.fields.get().add(fieldsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Get fields
+   * @return fields
+   */
+  @jakarta.annotation.Nullable
+ @Size(min=0)
+  @JsonIgnore
+
+  public List<String> getFields() {
+        return fields.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<String>> getFields_JsonNullable() {
+    return fields;
+  }
+  
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  public void setFields_JsonNullable(JsonNullable<List<String>> fields) {
+    this.fields = fields;
+  }
+
+  public void setFields(@jakarta.annotation.Nullable List<String> fields) {
+    this.fields = JsonNullable.<List<String>>of(fields);
   }
 
   public QueryRequest filters(@jakarta.annotation.Nullable List<@Valid QueryFilter> filters) {
@@ -187,7 +238,8 @@ public class QueryRequest {
       return false;
     }
     QueryRequest queryRequest = (QueryRequest) o;
-    return equalsNullable(this.filters, queryRequest.filters) &&
+    return equalsNullable(this.fields, queryRequest.fields) &&
+        equalsNullable(this.filters, queryRequest.filters) &&
         equalsNullable(this.sorting, queryRequest.sorting) &&
         Objects.equals(this.pagination, queryRequest.pagination);
   }
@@ -198,7 +250,7 @@ public class QueryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(filters), hashCodeNullable(sorting), pagination);
+    return Objects.hash(hashCodeNullable(fields), hashCodeNullable(filters), hashCodeNullable(sorting), pagination);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -212,6 +264,7 @@ public class QueryRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class QueryRequest {\n");
+    sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
     sb.append("    sorting: ").append(toIndentedString(sorting)).append("\n");
     sb.append("    pagination: ").append(toIndentedString(pagination)).append("\n");

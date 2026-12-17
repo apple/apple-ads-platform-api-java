@@ -30,7 +30,7 @@ import jakarta.validation.Valid;
  */
 @JsonPropertyOrder({
   TargetCpaSuggestion.JSON_PROPERTY_PROMOTED_OBJECT_ID,
-  TargetCpaSuggestion.JSON_PROPERTY_COUNTRY_OR_REGION,
+  TargetCpaSuggestion.JSON_PROPERTY_COUNTRIES_OR_REGIONS,
   TargetCpaSuggestion.JSON_PROPERTY_SUGGESTED_TARGET_C_P_A,
   TargetCpaSuggestion.JSON_PROPERTY_APP_CATEGORY
 })
@@ -40,9 +40,9 @@ public class TargetCpaSuggestion {
   @jakarta.annotation.Nullable
   private String promotedObjectId;
 
-  public static final String JSON_PROPERTY_COUNTRY_OR_REGION = "countryOrRegion";
+  public static final String JSON_PROPERTY_COUNTRIES_OR_REGIONS = "countriesOrRegions";
   @jakarta.annotation.Nullable
-  private List<String> countryOrRegion;
+  private List<String> countriesOrRegions;
 
   public static final String JSON_PROPERTY_SUGGESTED_TARGET_C_P_A = "suggestedTargetCPA";
   @jakarta.annotation.Nullable
@@ -81,38 +81,38 @@ public class TargetCpaSuggestion {
     this.promotedObjectId = promotedObjectId;
   }
 
-  public TargetCpaSuggestion countryOrRegion(@jakarta.annotation.Nullable List<String> countryOrRegion) {
+  public TargetCpaSuggestion countriesOrRegions(@jakarta.annotation.Nullable List<String> countriesOrRegions) {
     
-    this.countryOrRegion = countryOrRegion;
+    this.countriesOrRegions = countriesOrRegions;
     return this;
   }
 
-  public TargetCpaSuggestion addCountryOrRegionItem(String countryOrRegionItem) {
-    if (this.countryOrRegion == null) {
-      this.countryOrRegion = new ArrayList<>();
+  public TargetCpaSuggestion addCountriesOrRegionsItem(String countriesOrRegionsItem) {
+    if (this.countriesOrRegions == null) {
+      this.countriesOrRegions = new ArrayList<>();
     }
-    this.countryOrRegion.add(countryOrRegionItem);
+    this.countriesOrRegions.add(countriesOrRegionsItem);
     return this;
   }
 
   /**
    * Country or region for this suggestion
-   * @return countryOrRegion
+   * @return countriesOrRegions
    */
   @jakarta.annotation.Nullable
 
-  @JsonProperty(value = JSON_PROPERTY_COUNTRY_OR_REGION, required = false)
+  @JsonProperty(value = JSON_PROPERTY_COUNTRIES_OR_REGIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public List<String> getCountryOrRegion() {
-    return countryOrRegion;
+  public List<String> getCountriesOrRegions() {
+    return countriesOrRegions;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_COUNTRY_OR_REGION, required = false)
+  @JsonProperty(value = JSON_PROPERTY_COUNTRIES_OR_REGIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCountryOrRegion(@jakarta.annotation.Nullable List<String> countryOrRegion) {
-    this.countryOrRegion = countryOrRegion;
+  public void setCountriesOrRegions(@jakarta.annotation.Nullable List<String> countriesOrRegions) {
+    this.countriesOrRegions = countriesOrRegions;
   }
 
   public TargetCpaSuggestion suggestedTargetCPA(@jakarta.annotation.Nullable RecommendationMoney suggestedTargetCPA) {
@@ -179,14 +179,14 @@ public class TargetCpaSuggestion {
     }
     TargetCpaSuggestion targetCpaSuggestion = (TargetCpaSuggestion) o;
     return Objects.equals(this.promotedObjectId, targetCpaSuggestion.promotedObjectId) &&
-        Objects.equals(this.countryOrRegion, targetCpaSuggestion.countryOrRegion) &&
+        Objects.equals(this.countriesOrRegions, targetCpaSuggestion.countriesOrRegions) &&
         Objects.equals(this.suggestedTargetCPA, targetCpaSuggestion.suggestedTargetCPA) &&
         Objects.equals(this.appCategory, targetCpaSuggestion.appCategory);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(promotedObjectId, countryOrRegion, suggestedTargetCPA, appCategory);
+    return Objects.hash(promotedObjectId, countriesOrRegions, suggestedTargetCPA, appCategory);
   }
 
   @Override
@@ -194,7 +194,7 @@ public class TargetCpaSuggestion {
     StringBuilder sb = new StringBuilder();
     sb.append("class TargetCpaSuggestion {\n");
     sb.append("    promotedObjectId: ").append(toIndentedString(promotedObjectId)).append("\n");
-    sb.append("    countryOrRegion: ").append(toIndentedString(countryOrRegion)).append("\n");
+    sb.append("    countriesOrRegions: ").append(toIndentedString(countriesOrRegions)).append("\n");
     sb.append("    suggestedTargetCPA: ").append(toIndentedString(suggestedTargetCPA)).append("\n");
     sb.append("    appCategory: ").append(toIndentedString(appCategory)).append("\n");
     sb.append("}");
