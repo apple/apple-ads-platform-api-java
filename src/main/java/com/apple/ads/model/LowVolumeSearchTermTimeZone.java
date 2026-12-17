@@ -20,19 +20,17 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Channel type for a reporting campaign&#39;s ads.
+ * Fixed to UTC. Not user-configurable.
  */
-public enum ReportingAdChannelType {
+public enum LowVolumeSearchTermTimeZone {
   
-  SEARCH("SEARCH"),
-  
-  DISPLAY("DISPLAY"),
+  UTC("UTC"),
   
   UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
-  ReportingAdChannelType(String value) {
+  LowVolumeSearchTermTimeZone(String value) {
     this.value = value;
   }
 
@@ -47,8 +45,8 @@ public enum ReportingAdChannelType {
   }
 
   @JsonCreator
-  public static ReportingAdChannelType fromValue(String value) {
-    for (ReportingAdChannelType b : ReportingAdChannelType.values()) {
+  public static LowVolumeSearchTermTimeZone fromValue(String value) {
+    for (LowVolumeSearchTermTimeZone b : LowVolumeSearchTermTimeZone.values()) {
       if (b.value.equals(value)) {
         return b;
       }

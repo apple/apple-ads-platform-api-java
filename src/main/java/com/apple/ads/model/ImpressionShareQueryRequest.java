@@ -30,9 +30,10 @@ import jakarta.validation.constraints.*;
 import jakarta.validation.Valid;
 
 /**
- * Request body for the impression share query endpoint. A filter on promotedObjectId is mandatory. Timezone is fixed to UTC. 
+ * Request body for the impression share query endpoint. Timezone is fixed to UTC. 
  */
 @JsonPropertyOrder({
+  ImpressionShareQueryRequest.JSON_PROPERTY_FIELDS,
   ImpressionShareQueryRequest.JSON_PROPERTY_FILTERS,
   ImpressionShareQueryRequest.JSON_PROPERTY_SORTING,
   ImpressionShareQueryRequest.JSON_PROPERTY_TIME_RANGE,
@@ -41,8 +42,65 @@ import jakarta.validation.Valid;
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class ImpressionShareQueryRequest {
+  /**
+   * Gets or Sets fields
+   */
+  public enum FieldsEnum {
+    DAY(String.valueOf("day")),
+    
+    WEEK(String.valueOf("week")),
+    
+    APP_NAME(String.valueOf("appName")),
+    
+    PROMOTED_OBJECT_ID(String.valueOf("promotedObjectId")),
+    
+    COUNTRY_OR_REGION(String.valueOf("countryOrRegion")),
+    
+    SEARCH_TERM(String.valueOf("searchTerm")),
+    
+    LOW_IMPRESSION_SHARE(String.valueOf("lowImpressionShare")),
+    
+    HIGH_IMPRESSION_SHARE(String.valueOf("highImpressionShare")),
+    
+    RANK(String.valueOf("rank")),
+    
+    SEARCH_POPULARITY1TO5(String.valueOf("searchPopularity1to5")),
+    
+    UNKNOWN_DEFAULT_OPEN_API(String.valueOf("unknown_default_open_api"));
+
+    private String value;
+
+    FieldsEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static FieldsEnum fromValue(String value) {
+      for (FieldsEnum b : FieldsEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+  }
+
+  public static final String JSON_PROPERTY_FIELDS = "fields";
+  @jakarta.annotation.Nullable
+  private List<FieldsEnum> fields;
+
   public static final String JSON_PROPERTY_FILTERS = "filters";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private List<@Valid Filter> filters;
 
   public static final String JSON_PROPERTY_SORTING = "sorting";
@@ -64,7 +122,41 @@ public class ImpressionShareQueryRequest {
   public ImpressionShareQueryRequest() {
   }
 
-  public ImpressionShareQueryRequest filters(@jakarta.annotation.Nonnull List<@Valid Filter> filters) {
+  public ImpressionShareQueryRequest fields(@jakarta.annotation.Nullable List<FieldsEnum> fields) {
+    
+    this.fields = fields;
+    return this;
+  }
+
+  public ImpressionShareQueryRequest addFieldsItem(FieldsEnum fieldsItem) {
+    if (this.fields == null) {
+      this.fields = new ArrayList<>();
+    }
+    this.fields.add(fieldsItem);
+    return this;
+  }
+
+  /**
+   * Optional. Columns to include in each response row. If omitted, null, or empty, all columns are returned. The date column (day for DAILY, week for WEEKLY_SUN_SAT) is added automatically based on granularity. day cannot be requested with WEEKLY_SUN_SAT, and week cannot be requested with DAILY. rank is returned only when explicitly requested (or when fields is omitted). 
+   * @return fields
+   */
+  @jakarta.annotation.Nullable
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<FieldsEnum> getFields() {
+    return fields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFields(@jakarta.annotation.Nullable List<FieldsEnum> fields) {
+    this.fields = fields;
+  }
+
+  public ImpressionShareQueryRequest filters(@jakarta.annotation.Nullable List<@Valid Filter> filters) {
     
     this.filters = filters;
     return this;
@@ -79,24 +171,23 @@ public class ImpressionShareQueryRequest {
   }
 
   /**
-   * Filter conditions. At minimum, a promotedObjectId filter must be provided. 
+   * Optional filter conditions. Allowed operators per field:  - day: IN, BETWEEN - week: IN (values must be Sunday dates) - promotedObjectId: IN - countryOrRegion: EQUALS, IN - appName, searchTerm: EQUALS, IN, CONTAINS, STARTS_WITH - lowImpressionShare, highImpressionShare: GREATER_THAN, LESS_THAN,   GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, BETWEEN (values 0-1) - rank: EQUALS, GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO,   LESS_THAN_OR_EQUAL_TO, BETWEEN (values &gt;&#x3D; 1) - searchPopularity1to5: EQUALS, GREATER_THAN, LESS_THAN,   GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, BETWEEN (values 1-5)  day filters cannot be used with WEEKLY_SUN_SAT, and week filters cannot be used with DAILY. 
    * @return filters
    */
-  @jakarta.annotation.Nonnull
-  @NotNull
+  @jakarta.annotation.Nullable
   @Valid
 
-  @JsonProperty(value = JSON_PROPERTY_FILTERS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public List<@Valid Filter> getFilters() {
     return filters;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_FILTERS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFilters(@jakarta.annotation.Nonnull List<@Valid Filter> filters) {
+  @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFilters(@jakarta.annotation.Nullable List<@Valid Filter> filters) {
     this.filters = filters;
   }
 
@@ -115,7 +206,7 @@ public class ImpressionShareQueryRequest {
   }
 
   /**
-   * Sort criteria. Maximum 2 sort fields.
+   * Sort criteria. Maximum 2 sort fields. Any response field can be sorted on. Default: day DESC for DAILY, week DESC for WEEKLY_SUN_SAT. 
    * @return sorting
    */
   @jakarta.annotation.Nullable
@@ -170,7 +261,7 @@ public class ImpressionShareQueryRequest {
   }
 
   /**
-   * Get pagination
+   * Pagination. Default pageSize is 100; maximum pageSize is 10000.
    * @return pagination
    */
   @jakarta.annotation.Nullable
@@ -227,7 +318,8 @@ public class ImpressionShareQueryRequest {
       return false;
     }
     ImpressionShareQueryRequest impressionShareQueryRequest = (ImpressionShareQueryRequest) o;
-    return Objects.equals(this.filters, impressionShareQueryRequest.filters) &&
+    return Objects.equals(this.fields, impressionShareQueryRequest.fields) &&
+        Objects.equals(this.filters, impressionShareQueryRequest.filters) &&
         Objects.equals(this.sorting, impressionShareQueryRequest.sorting) &&
         Objects.equals(this.timeRange, impressionShareQueryRequest.timeRange) &&
         Objects.equals(this.pagination, impressionShareQueryRequest.pagination) &&
@@ -236,13 +328,14 @@ public class ImpressionShareQueryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filters, sorting, timeRange, pagination, options);
+    return Objects.hash(fields, filters, sorting, timeRange, pagination, options);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImpressionShareQueryRequest {\n");
+    sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
     sb.append("    sorting: ").append(toIndentedString(sorting)).append("\n");
     sb.append("    timeRange: ").append(toIndentedString(timeRange)).append("\n");

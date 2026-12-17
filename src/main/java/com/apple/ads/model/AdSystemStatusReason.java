@@ -62,8 +62,6 @@ public enum AdSystemStatusReason {
   
   CREATIVE_PENDING("CREATIVE_PENDING"),
   
-  CREATIVE_LOCALE_INCOMPATIBLE("CREATIVE_LOCALE_INCOMPATIBLE"),
-  
   UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;

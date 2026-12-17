@@ -32,6 +32,7 @@ import jakarta.validation.Valid;
  * Request body for the search term popularity query endpoint. Timezone is fixed to UTC. 
  */
 @JsonPropertyOrder({
+  SearchTermPopularityQueryRequest.JSON_PROPERTY_FIELDS,
   SearchTermPopularityQueryRequest.JSON_PROPERTY_FILTERS,
   SearchTermPopularityQueryRequest.JSON_PROPERTY_SORTING,
   SearchTermPopularityQueryRequest.JSON_PROPERTY_TIME_RANGE,
@@ -39,6 +40,57 @@ import jakarta.validation.Valid;
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class SearchTermPopularityQueryRequest {
+  /**
+   * Gets or Sets fields
+   */
+  public enum FieldsEnum {
+    COUNTRY_OR_REGION(String.valueOf("countryOrRegion")),
+    
+    GENRE(String.valueOf("genre")),
+    
+    SEARCH_TERM(String.valueOf("searchTerm")),
+    
+    RANK_IN_GENRE(String.valueOf("rankInGenre")),
+    
+    SEARCH_POPULARITY_IN_GENRE(String.valueOf("searchPopularityInGenre")),
+    
+    SEARCH_POPULARITY1TO100(String.valueOf("searchPopularity1to100")),
+    
+    SEARCH_POPULARITY1TO5(String.valueOf("searchPopularity1to5")),
+    
+    UNKNOWN_DEFAULT_OPEN_API(String.valueOf("unknown_default_open_api"));
+
+    private String value;
+
+    FieldsEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static FieldsEnum fromValue(String value) {
+      for (FieldsEnum b : FieldsEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+  }
+
+  public static final String JSON_PROPERTY_FIELDS = "fields";
+  @jakarta.annotation.Nonnull
+  private List<FieldsEnum> fields;
+
   public static final String JSON_PROPERTY_FILTERS = "filters";
   @jakarta.annotation.Nullable
   private List<@Valid Filter> filters;
@@ -56,6 +108,41 @@ public class SearchTermPopularityQueryRequest {
   private RequestPagination pagination;
 
   public SearchTermPopularityQueryRequest() {
+  }
+
+  public SearchTermPopularityQueryRequest fields(@jakarta.annotation.Nonnull List<FieldsEnum> fields) {
+    
+    this.fields = fields;
+    return this;
+  }
+
+  public SearchTermPopularityQueryRequest addFieldsItem(FieldsEnum fieldsItem) {
+    if (this.fields == null) {
+      this.fields = new ArrayList<>();
+    }
+    this.fields.add(fieldsItem);
+    return this;
+  }
+
+  /**
+   * Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. 
+   * @return fields
+   */
+  @jakarta.annotation.Nonnull
+  @NotNull
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public List<FieldsEnum> getFields() {
+    return fields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFields(@jakarta.annotation.Nonnull List<FieldsEnum> fields) {
+    this.fields = fields;
   }
 
   public SearchTermPopularityQueryRequest filters(@jakarta.annotation.Nullable List<@Valid Filter> filters) {
@@ -193,7 +280,8 @@ public class SearchTermPopularityQueryRequest {
       return false;
     }
     SearchTermPopularityQueryRequest searchTermPopularityQueryRequest = (SearchTermPopularityQueryRequest) o;
-    return Objects.equals(this.filters, searchTermPopularityQueryRequest.filters) &&
+    return Objects.equals(this.fields, searchTermPopularityQueryRequest.fields) &&
+        Objects.equals(this.filters, searchTermPopularityQueryRequest.filters) &&
         Objects.equals(this.sorting, searchTermPopularityQueryRequest.sorting) &&
         Objects.equals(this.timeRange, searchTermPopularityQueryRequest.timeRange) &&
         Objects.equals(this.pagination, searchTermPopularityQueryRequest.pagination);
@@ -201,13 +289,14 @@ public class SearchTermPopularityQueryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filters, sorting, timeRange, pagination);
+    return Objects.hash(fields, filters, sorting, timeRange, pagination);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SearchTermPopularityQueryRequest {\n");
+    sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
     sb.append("    sorting: ").append(toIndentedString(sorting)).append("\n");
     sb.append("    timeRange: ").append(toIndentedString(timeRange)).append("\n");

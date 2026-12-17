@@ -84,6 +84,8 @@ import com.apple.ads.model.LocationGroupResponse;
 import com.apple.ads.model.LocationGroupUpdate;
 import com.apple.ads.model.LocationQueryResponse;
 import com.apple.ads.model.LocationResponse;
+import com.apple.ads.model.LowVolumeSearchTermQueryRequest;
+import com.apple.ads.model.LowVolumeSearchTermQueryResponse;
 import com.apple.ads.model.MeResponse;
 import com.apple.ads.model.NegativeKeywordCreate;
 import com.apple.ads.model.NegativeKeywordCreateBulkRequest;
@@ -878,7 +880,7 @@ public interface AppleAdsApi {
 
   /**
    * Query app impression share data
-   * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+   * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
    * @param xApContext  (required)
    * @param impressionShareQueryRequest  (required)
    * @return Call&lt;ImpressionShareQueryResponse&gt;
@@ -1004,6 +1006,21 @@ public interface AppleAdsApi {
   @POST("keywords/query")
   Call<KeywordQueryResponse> keywordsQueryPost(
     @retrofit2.http.Header("X-Ap-Context") String xApContext, @retrofit2.http.Body QueryRequest queryRequest
+  );
+
+  /**
+   * Query app low volume search term data
+   * Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account&#39;s currency. 
+   * @param xApContext  (required)
+   * @param lowVolumeSearchTermQueryRequest  (required)
+   * @return Call&lt;LowVolumeSearchTermQueryResponse&gt;
+   */
+  @Headers({
+    "Content-Type:application/json"
+  })
+  @POST("insights/apps/searchterm-low-volume/query")
+  Call<LowVolumeSearchTermQueryResponse> lowVolumeSearchTermQuery(
+    @retrofit2.http.Header("X-Ap-Context") String xApContext, @retrofit2.http.Body LowVolumeSearchTermQueryRequest lowVolumeSearchTermQueryRequest
   );
 
   /**
@@ -1255,7 +1272,7 @@ public interface AppleAdsApi {
 
   /**
    * Query Location Groups
-   * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using &#x60;\&quot;fields\&quot;: [\&quot;providerObjectId\&quot;]&#x60; returns a validation error. Filtering on &#x60;id&#x60; matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | &#x60;id&#x60; | string | EQUALS, IN | Maps to provider object ID | | &#x60;name&#x60; | string | EQUALS, CONTAINS | Group name | | &#x60;brandId&#x60; | string | EQUALS | Parent brand | | &#x60;businessOrgId&#x60; | string | EQUALS | Parent org | | &#x60;groupType&#x60; | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | &#x60;deleted&#x60; | boolean | EQUALS | Soft-delete flag | | &#x60;isAllLocationsGroup&#x60; | boolean | EQUALS | All-locations flag | | &#x60;eligibility.status&#x60; | string (enum) | EQUALS, IN | Eligibility status | | &#x60;eligibility.blockedGroups.supplyPlacement&#x60; | string | CONTAINS_ANY | Blocked placement | | &#x60;eligibility.blockedGroups.countryOrRegion&#x60; | string | CONTAINS_ANY | Blocked country | | &#x60;eligibility.allowedGroups.supplyPlacement&#x60; | string | CONTAINS_ANY | Allowed placement | | &#x60;eligibility.allowedGroups.countryOrRegion&#x60; | string | CONTAINS_ANY | Allowed country | 
+   * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using &#x60;\&quot;fields\&quot;: [\&quot;providerObjectId\&quot;]&#x60; returns a validation error. Filtering on &#x60;id&#x60; matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | &#x60;id&#x60; | string | EQUALS, IN | Maps to provider object ID | | &#x60;name&#x60; | string | EQUALS, CONTAINS | Group name | | &#x60;brandId&#x60; | string | EQUALS | Parent brand | | &#x60;businessOrgId&#x60; | string | EQUALS | Parent org | | &#x60;groupType&#x60; | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | &#x60;deleted&#x60; | boolean | EQUALS | Soft-delete flag. Defaults to &#x60;false&#x60; unless an explicit filter is supplied | | &#x60;isAllLocationsGroup&#x60; | boolean | EQUALS | All-locations flag | | &#x60;eligibility.status&#x60; | string (enum) | EQUALS, IN | Eligibility status | | &#x60;eligibility.blockedGroups.supplyPlacement&#x60; | string | CONTAINS_ANY | Blocked placement | | &#x60;eligibility.blockedGroups.countryOrRegion&#x60; | string | CONTAINS_ANY | Blocked country | | &#x60;eligibility.allowedGroups.supplyPlacement&#x60; | string | CONTAINS_ANY | Allowed placement | | &#x60;eligibility.allowedGroups.countryOrRegion&#x60; | string | CONTAINS_ANY | Allowed country | 
    * @param xApContext  (required)
    * @param queryRequest A query object to filter, sort, and paginate the results (required)
    * @return Call&lt;LocationGroupQueryResponse&gt;
@@ -1375,7 +1392,7 @@ public interface AppleAdsApi {
 
   /**
    * Query target CPA suggestion
-   * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - &#x60;promotedObjectId&#x60; (single numeric app ID, &#x60;EQUALS&#x60;)          - &#x60;promotedObjectType&#x60; (&#x60;EQUALS&#x60; &#x60;APPSTORE_APP&#x60;)           **Optional Filters:**          - &#x60;countryOrRegion&#x60; (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+   * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - &#x60;promotedObjectId&#x60; (single numeric app ID, &#x60;EQUALS&#x60;)          - &#x60;promotedObjectType&#x60; (&#x60;EQUALS&#x60; &#x60;APPSTORE_APP&#x60;)           **Optional Filters:**          - &#x60;countriesOrRegions&#x60; (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
    * @param xApContext  (required)
    * @param recommendationQueryRequest  (required)
    * @return Call&lt;RecommendationQueryTargetCpaSuggestionResponse&gt;

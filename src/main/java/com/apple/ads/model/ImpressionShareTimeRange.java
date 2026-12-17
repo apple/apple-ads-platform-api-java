@@ -42,7 +42,7 @@ public class ImpressionShareTimeRange {
   private LocalDate end;
 
   /**
-   * Fixed to UTC. Not user-configurable.
+   * Optional. Fixed to UTC; any other value is rejected.
    */
   public enum TimeZoneEnum {
     UTC(String.valueOf("UTC")),
@@ -131,7 +131,7 @@ public class ImpressionShareTimeRange {
   }
 
   /**
-   * Start date in YYYY-MM-DD format.
+   * Start date in YYYY-MM-DD format. Must be on or after 2020-04-12. Must be a Sunday when granularity is WEEKLY_SUN_SAT. 
    * @return start
    */
   @jakarta.annotation.Nonnull
@@ -159,7 +159,7 @@ public class ImpressionShareTimeRange {
   }
 
   /**
-   * End date in YYYY-MM-DD format.
+   * End date in YYYY-MM-DD format (inclusive). Must not be in the future (UTC). The range may span at most 30 days for DAILY and 28 days for WEEKLY_SUN_SAT. 
    * @return end
    */
   @jakarta.annotation.Nonnull
@@ -187,7 +187,7 @@ public class ImpressionShareTimeRange {
   }
 
   /**
-   * Fixed to UTC. Not user-configurable.
+   * Optional. Fixed to UTC; any other value is rejected.
    * @return timeZone
    */
   @jakarta.annotation.Nullable

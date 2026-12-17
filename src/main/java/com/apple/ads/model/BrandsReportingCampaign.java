@@ -16,7 +16,6 @@ import com.apple.ads.model.CampaignStatus;
 import com.apple.ads.model.CampaignSystemStatus;
 import com.apple.ads.model.CampaignSystemStatusReason;
 import com.apple.ads.model.PromotedObject;
-import com.apple.ads.model.ReportingAdChannelType;
 import com.apple.ads.model.ReportingBidStrategy;
 import com.apple.ads.model.ReportingBillingEvent;
 import com.apple.ads.model.ReportingMoney;
@@ -58,7 +57,6 @@ import jakarta.validation.Valid;
   BrandsReportingCampaign.JSON_PROPERTY_TARGETING,
   BrandsReportingCampaign.JSON_PROPERTY_LIFETIME_BUDGET,
   BrandsReportingCampaign.JSON_PROPERTY_DAILY_BUDGET,
-  BrandsReportingCampaign.JSON_PROPERTY_AD_CHANNEL_TYPE,
   BrandsReportingCampaign.JSON_PROPERTY_BID_STRATEGY,
   BrandsReportingCampaign.JSON_PROPERTY_DEVICE_CLASS,
   BrandsReportingCampaign.JSON_PROPERTY_LOCATION_ID,
@@ -145,10 +143,6 @@ public class BrandsReportingCampaign {
   public static final String JSON_PROPERTY_DAILY_BUDGET = "dailyBudget";
   @jakarta.annotation.Nullable
   private ReportingMoney dailyBudget;
-
-  public static final String JSON_PROPERTY_AD_CHANNEL_TYPE = "adChannelType";
-  @jakarta.annotation.Nullable
-  private ReportingAdChannelType adChannelType;
 
   public static final String JSON_PROPERTY_BID_STRATEGY = "bidStrategy";
   @jakarta.annotation.Nullable
@@ -717,33 +711,6 @@ public class BrandsReportingCampaign {
     this.dailyBudget = dailyBudget;
   }
 
-  public BrandsReportingCampaign adChannelType(@jakarta.annotation.Nullable ReportingAdChannelType adChannelType) {
-    
-    this.adChannelType = adChannelType;
-    return this;
-  }
-
-  /**
-   * Get adChannelType
-   * @return adChannelType
-   */
-  @jakarta.annotation.Nullable
-  @Valid
-
-  @JsonProperty(value = JSON_PROPERTY_AD_CHANNEL_TYPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public ReportingAdChannelType getAdChannelType() {
-    return adChannelType;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_AD_CHANNEL_TYPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAdChannelType(@jakarta.annotation.Nullable ReportingAdChannelType adChannelType) {
-    this.adChannelType = adChannelType;
-  }
-
   public BrandsReportingCampaign bidStrategy(@jakarta.annotation.Nullable ReportingBidStrategy bidStrategy) {
     
     this.bidStrategy = bidStrategy;
@@ -879,7 +846,6 @@ public class BrandsReportingCampaign {
         Objects.equals(this.targeting, brandsReportingCampaign.targeting) &&
         Objects.equals(this.lifetimeBudget, brandsReportingCampaign.lifetimeBudget) &&
         Objects.equals(this.dailyBudget, brandsReportingCampaign.dailyBudget) &&
-        Objects.equals(this.adChannelType, brandsReportingCampaign.adChannelType) &&
         Objects.equals(this.bidStrategy, brandsReportingCampaign.bidStrategy) &&
         Objects.equals(this.deviceClass, brandsReportingCampaign.deviceClass) &&
         Objects.equals(this.locationId, brandsReportingCampaign.locationId) &&
@@ -888,7 +854,7 @@ public class BrandsReportingCampaign {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, promotedObject, promotedObjectType, promotedObjectId, name, status, deleted, displayStatus, modificationTime, creationTime, adAccountId, systemStatus, systemStatusReasons, startTime, endTime, billingEvent, systemStatusLimitingReasons, targeting, lifetimeBudget, dailyBudget, adChannelType, bidStrategy, deviceClass, locationId, supplyPlacement);
+    return Objects.hash(id, promotedObject, promotedObjectType, promotedObjectId, name, status, deleted, displayStatus, modificationTime, creationTime, adAccountId, systemStatus, systemStatusReasons, startTime, endTime, billingEvent, systemStatusLimitingReasons, targeting, lifetimeBudget, dailyBudget, bidStrategy, deviceClass, locationId, supplyPlacement);
   }
 
   @Override
@@ -915,7 +881,6 @@ public class BrandsReportingCampaign {
     sb.append("    targeting: ").append(toIndentedString(targeting)).append("\n");
     sb.append("    lifetimeBudget: ").append(toIndentedString(lifetimeBudget)).append("\n");
     sb.append("    dailyBudget: ").append(toIndentedString(dailyBudget)).append("\n");
-    sb.append("    adChannelType: ").append(toIndentedString(adChannelType)).append("\n");
     sb.append("    bidStrategy: ").append(toIndentedString(bidStrategy)).append("\n");
     sb.append("    deviceClass: ").append(toIndentedString(deviceClass)).append("\n");
     sb.append("    locationId: ").append(toIndentedString(locationId)).append("\n");

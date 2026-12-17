@@ -33,7 +33,8 @@ import jakarta.validation.Valid;
 @JsonPropertyOrder({
   RecommendationQueryRequest.JSON_PROPERTY_PAGINATION,
   RecommendationQueryRequest.JSON_PROPERTY_SORTING,
-  RecommendationQueryRequest.JSON_PROPERTY_FILTERS
+  RecommendationQueryRequest.JSON_PROPERTY_FILTERS,
+  RecommendationQueryRequest.JSON_PROPERTY_FIELDS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
 public class RecommendationQueryRequest {
@@ -48,6 +49,10 @@ public class RecommendationQueryRequest {
   public static final String JSON_PROPERTY_FILTERS = "filters";
   @jakarta.annotation.Nullable
   private List<@Valid RecommendationFilterCondition> filters;
+
+  public static final String JSON_PROPERTY_FIELDS = "fields";
+  @jakarta.annotation.Nullable
+  private List<String> fields;
 
   public RecommendationQueryRequest() {
   }
@@ -149,6 +154,40 @@ public class RecommendationQueryRequest {
     this.filters = filters;
   }
 
+  public RecommendationQueryRequest fields(@jakarta.annotation.Nullable List<String> fields) {
+    
+    this.fields = fields;
+    return this;
+  }
+
+  public RecommendationQueryRequest addFieldsItem(String fieldsItem) {
+    if (this.fields == null) {
+      this.fields = new ArrayList<>();
+    }
+    this.fields.add(fieldsItem);
+    return this;
+  }
+
+  /**
+   * Optional field selection to reduce response payload
+   * @return fields
+   */
+  @jakarta.annotation.Nullable
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<String> getFields() {
+    return fields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFields(@jakarta.annotation.Nullable List<String> fields) {
+    this.fields = fields;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -161,12 +200,13 @@ public class RecommendationQueryRequest {
     RecommendationQueryRequest recommendationQueryRequest = (RecommendationQueryRequest) o;
     return Objects.equals(this.pagination, recommendationQueryRequest.pagination) &&
         Objects.equals(this.sorting, recommendationQueryRequest.sorting) &&
-        Objects.equals(this.filters, recommendationQueryRequest.filters);
+        Objects.equals(this.filters, recommendationQueryRequest.filters) &&
+        Objects.equals(this.fields, recommendationQueryRequest.fields);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pagination, sorting, filters);
+    return Objects.hash(pagination, sorting, filters, fields);
   }
 
   @Override
@@ -176,6 +216,7 @@ public class RecommendationQueryRequest {
     sb.append("    pagination: ").append(toIndentedString(pagination)).append("\n");
     sb.append("    sorting: ").append(toIndentedString(sorting)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
+    sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("}");
     return sb.toString();
   }

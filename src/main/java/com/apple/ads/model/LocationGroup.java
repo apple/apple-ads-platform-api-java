@@ -49,6 +49,7 @@ import jakarta.validation.Valid;
   LocationGroup.JSON_PROPERTY_IS_ALL_LOCATIONS_GROUP,
   LocationGroup.JSON_PROPERTY_DESCRIPTION,
   LocationGroup.JSON_PROPERTY_GROUP_TOTAL,
+  LocationGroup.JSON_PROPERTY_DELETED,
   LocationGroup.JSON_PROPERTY_ELIGIBILITY
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.21.0")
@@ -143,8 +144,12 @@ public class LocationGroup {
   private String description;
 
   public static final String JSON_PROPERTY_GROUP_TOTAL = "groupTotal";
-  @jakarta.annotation.Nonnull
-  private Long groupTotal = 0l;
+  @jakarta.annotation.Nullable
+  private JsonNullable<Long> groupTotal = JsonNullable.<Long>undefined();
+
+  public static final String JSON_PROPERTY_DELETED = "deleted";
+  @jakarta.annotation.Nullable
+  private JsonNullable<Boolean> deleted = JsonNullable.<Boolean>of(false);
 
   public static final String JSON_PROPERTY_ELIGIBILITY = "eligibility";
   @jakarta.annotation.Nullable
@@ -159,12 +164,14 @@ public class LocationGroup {
   public LocationGroup(
     @JsonProperty(value = JSON_PROPERTY_CREATION_TIME, required = false) LocalDateTime creationTime, 
     @JsonProperty(value = JSON_PROPERTY_MODIFICATION_TIME, required = false) LocalDateTime modificationTime, 
-    @JsonProperty(value = JSON_PROPERTY_GROUP_TOTAL, required = true) Long groupTotal
+    @JsonProperty(value = JSON_PROPERTY_GROUP_TOTAL, required = false) Long groupTotal, 
+    @JsonProperty(value = JSON_PROPERTY_DELETED, required = false) Boolean deleted
   ) {
     this();
     this.creationTime = creationTime == null ? JsonNullable.<LocalDateTime>undefined() : JsonNullable.of(creationTime);
     this.modificationTime = modificationTime == null ? JsonNullable.<LocalDateTime>undefined() : JsonNullable.of(modificationTime);
-    this.groupTotal = groupTotal;
+    this.groupTotal = groupTotal == null ? JsonNullable.<Long>undefined() : JsonNullable.of(groupTotal);
+    this.deleted = deleted == null ? JsonNullable.<Boolean>undefined() : JsonNullable.of(deleted);
   }
 
   public LocationGroup id(@jakarta.annotation.Nonnull String id) {
@@ -509,18 +516,61 @@ public class LocationGroup {
   }
 
   /**
-   * Total number of locations in the group (output only)
+   * Total number of locations in the group (output only). Null while membership is still being resolved — e.g. immediately after creating or updating a DYNAMIC group, when systemStatus is PENDING. Populated once systemStatus becomes VALID. 
    * @return groupTotal
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
 
-  @JsonProperty(value = JSON_PROPERTY_GROUP_TOTAL, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonIgnore
 
   public Long getGroupTotal() {
-    return groupTotal;
+    
+    if (groupTotal == null) {
+      groupTotal = JsonNullable.<Long>undefined();
+    }
+    return groupTotal.orElse(null);
   }
 
+  @JsonProperty(value = JSON_PROPERTY_GROUP_TOTAL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Long> getGroupTotal_JsonNullable() {
+    return groupTotal;
+  }
+  
+  @JsonProperty(value = JSON_PROPERTY_GROUP_TOTAL, required = false)
+  private void setGroupTotal_JsonNullable(JsonNullable<Long> groupTotal) {
+    this.groupTotal = groupTotal;
+  }
+
+
+  /**
+   * Soft delete flag (read-only). Deleted groups are excluded from query results by default unless an explicit filter is supplied.
+   * @return deleted
+   */
+  @jakarta.annotation.Nullable
+
+  @JsonIgnore
+
+  public Boolean getDeleted() {
+    
+    if (deleted == null) {
+      deleted = JsonNullable.<Boolean>of(false);
+    }
+    return deleted.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_DELETED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getDeleted_JsonNullable() {
+    return deleted;
+  }
+  
+  @JsonProperty(value = JSON_PROPERTY_DELETED, required = false)
+  private void setDeleted_JsonNullable(JsonNullable<Boolean> deleted) {
+    this.deleted = deleted;
+  }
 
 
   public LocationGroup eligibility(@jakarta.annotation.Nullable Eligibility eligibility) {
@@ -572,7 +622,8 @@ public class LocationGroup {
         Objects.equals(this.locationIds, locationGroup.locationIds) &&
         Objects.equals(this.isAllLocationsGroup, locationGroup.isAllLocationsGroup) &&
         Objects.equals(this.description, locationGroup.description) &&
-        Objects.equals(this.groupTotal, locationGroup.groupTotal) &&
+        equalsNullable(this.groupTotal, locationGroup.groupTotal) &&
+        equalsNullable(this.deleted, locationGroup.deleted) &&
         Objects.equals(this.eligibility, locationGroup.eligibility);
   }
 
@@ -582,7 +633,7 @@ public class LocationGroup {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, hashCodeNullable(creationTime), hashCodeNullable(modificationTime), brandId, adAccountId, name, groupType, systemStatus, rules, locationIds, isAllLocationsGroup, description, groupTotal, eligibility);
+    return Objects.hash(id, hashCodeNullable(creationTime), hashCodeNullable(modificationTime), brandId, adAccountId, name, groupType, systemStatus, rules, locationIds, isAllLocationsGroup, description, hashCodeNullable(groupTotal), hashCodeNullable(deleted), eligibility);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -609,6 +660,7 @@ public class LocationGroup {
     sb.append("    isAllLocationsGroup: ").append(toIndentedString(isAllLocationsGroup)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    groupTotal: ").append(toIndentedString(groupTotal)).append("\n");
+    sb.append("    deleted: ").append(toIndentedString(deleted)).append("\n");
     sb.append("    eligibility: ").append(toIndentedString(eligibility)).append("\n");
     sb.append("}");
     return sb.toString();
