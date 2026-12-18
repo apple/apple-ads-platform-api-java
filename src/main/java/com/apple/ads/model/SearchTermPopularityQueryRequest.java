@@ -88,7 +88,7 @@ public class SearchTermPopularityQueryRequest {
   }
 
   public static final String JSON_PROPERTY_FIELDS = "fields";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private List<FieldsEnum> fields;
 
   public static final String JSON_PROPERTY_FILTERS = "filters";
@@ -110,7 +110,7 @@ public class SearchTermPopularityQueryRequest {
   public SearchTermPopularityQueryRequest() {
   }
 
-  public SearchTermPopularityQueryRequest fields(@jakarta.annotation.Nonnull List<FieldsEnum> fields) {
+  public SearchTermPopularityQueryRequest fields(@jakarta.annotation.Nullable List<FieldsEnum> fields) {
     
     this.fields = fields;
     return this;
@@ -128,20 +128,19 @@ public class SearchTermPopularityQueryRequest {
    * Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. 
    * @return fields
    */
-  @jakarta.annotation.Nonnull
-  @NotNull
+  @jakarta.annotation.Nullable
 
-  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public List<FieldsEnum> getFields() {
     return fields;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFields(@jakarta.annotation.Nonnull List<FieldsEnum> fields) {
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFields(@jakarta.annotation.Nullable List<FieldsEnum> fields) {
     this.fields = fields;
   }
 
